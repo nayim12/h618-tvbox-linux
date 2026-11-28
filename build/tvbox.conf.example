@@ -1,0 +1,11 @@
+# Local settings for the build/backup scripts. Copy to ~/.tvbox.conf (in WSL as root:
+# /root/.tvbox.conf; in Git Bash: ~/.tvbox.conf) and edit. Not part of the repository.
+
+# IP address of the TV box on your LAN (Ethernet)
+TVBOX_IP=192.168.1.100
+
+# This project folder as seen from WSL (where build/ and image/ live)
+PROJECT_DIR="/mnt/c/Users/YOU/h618-tvbox-linux"
+
+# SSH private key for root@TVBOX_IP, as seen from WSL (Windows keys live under /mnt/c/Users/...)
+TVBOX_KEY_WSL="/mnt/c/Users/YOU/.ssh/tvbox_ed25519"

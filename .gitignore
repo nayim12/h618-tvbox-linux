@@ -1,0 +1,24 @@
+# disk images, firmware backups (large; the Android backup contains vendor firmware)
+image/
+*.img
+*.img.xz
+*.img.zst
+*.tar
+*.tar.gz
+*.tar.zst
+*.bin
+
+# serial console logs and the command inbox (contain whatever was typed, e.g. passwords)
+bootlog*.txt
+serial-cmd.txt
+
+# secrets / personal
+build/root_key.pem
+*.pem
+*.pub
+*_ed25519
+.tvbox.conf
+tvbox.conf
+
+# misc
+*.stackdump
