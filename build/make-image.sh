@@ -8,7 +8,7 @@ PROJECT_DIR=${PROJECT_DIR:?set PROJECT_DIR in ~/.tvbox.conf}
 set -e
 W=/root/tvbox
 B="$PROJECT_DIR/build"
-OUT="$PROJECT_DIR/image/armbian-h618-stable.img"
+OUT="$PROJECT_DIR/image/${IMG_NAME:-armbian-h618-stable.img}"
 UB=$W/u-boot/u-boot-sunxi-with-spl.bin          # TOC0, tanix_tx1 DRAM, 600 MHz, 1.5 GiB cap, Transpeed DT
 DTBO="$B/h618-ac300-ethernet.dtbo"                # EMAC1 + AC300 PHY, DCDC3 = 1.2 V
 
@@ -52,8 +52,9 @@ for s in aw859a-wifi aw859a-bluetooth; do
 done
 printf 'install sprdwl_ng /bin/false\ninstall sprdbt_tty /bin/false\ninstall uwe5622_bsp_sdio /bin/false\n' >> $R/etc/modprobe.d/no-uwe5622.conf
 
-# SSH key from the build PC (user-approved), so the box can be managed right after first boot
-if [ -f "$B/tvbox_ed25519.pub" ]; then
+# optional: your own SSH key for root (ADD_SSH_KEY=1), so the box can be managed right after
+# first boot. Never set this for images you share.
+if [ "${ADD_SSH_KEY:-0}" = 1 ] && [ -f "$B/tvbox_ed25519.pub" ]; then
   mkdir -p $R/root/.ssh && chmod 700 $R/root/.ssh
   cat "$B/tvbox_ed25519.pub" > $R/root/.ssh/authorized_keys && chmod 600 $R/root/.ssh/authorized_keys
 fi

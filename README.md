@@ -7,6 +7,17 @@ stock Android left on the internal eMMC.
 Everything here was worked out on real hardware with a USB-serial adapter. Most generic
 "H618 TV box" images do **not** boot on this board, for the reasons listed below.
 
+## Download
+
+A ready-to-flash SD image is attached to the
+[latest release](https://github.com/nayim12/h618-tvbox-linux/releases/latest):
+`armbian-h618-st-h313-v1.0.img.xz` (flash with balenaEtcher or Raspberry Pi Imager; no
+need to unpack). First login on the serial console or via SSH: `root` / `1234`, then
+Armbian asks you to set your own password and create a user.
+
+The image contains every boot fix below, but not the Wi-Fi driver or the desktop — those are
+installed on the box afterwards (see *Building*, last paragraph).
+
 ## Hardware
 
 | Part | Chip | Linux status |
